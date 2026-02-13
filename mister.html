@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mister Andrea Giorgi – Il Capitano</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        header h1 {
+            font-size: 3em;
+            text-shadow: 2px 2px #000;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        section {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            background: rgba(255,255,255,0.2);
+        }
+
+        h2 {
+            margin-bottom: 15px;
+            text-decoration: underline 2px #fff;
+        }
+
+        ul {
+            margin-left: 20px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 10px;
+            background: #fff;
+            color: #fc4a1a;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background: #f7b733;
+            color: #fff;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            min-height: 40px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .emoji { font-size: 1.5em; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Mister Andrea Giorgi</h1>
+        <p>Il nostro capitano, allenatore, papà, e Birillo 🐶</p>
+    </header>
+
+    <section>
+        <div class="card">
+            <h2>Chi è il Mister</h2>
+            <p>Andrea Giorgi, conosciuto come "Il Mister", è l'anima della squadra e il cuore della famiglia. Sempre pronto a incoraggiare, motivare e far sorridere, non perde mai occasione di celebrare le vittorie della sua squadra e le piccole gioie quotidiane.</p>
+        </div>
+
+        <div class="card">
+            <h2>Famiglia & Casa</h2>
+            <p>Moglie: Compagna di lotta 🤼‍♂️</p>
+            <p>Cane: Birillo 🐶</p>
+            <p>Figli:</p>
+            <ul>
+                <li>Davide – Campione di Brawl Stars 🎮</li>
+                <li>Nicola – Sempre deciso 😎</li>
+            </ul>
+            <p>La famiglia è la squadra più importante del Mister, dove ogni giorno si allenano valori come impegno, allegria e spirito di squadra.</p>
+        </div>
+
+        <div class="card">
+            <h2>La Squadra</h2>
+            <p>I "Campioni di Andrea" sono pronti a scendere in campo sotto la guida del Mister, tra tattiche geniali, incoraggiamenti motivanti e… un occhio attento di Birillo 🐶.</p>
+            <button onclick="playMatch()">Gioca Partita ⚽</button>
+            <button onclick="cheerBirillo()">Birillo Incoraggia 🐶</button>
+            <div id="message"></div>
+        </div>
+
+        <div class="card">
+            <h2>Momenti Iconici</h2>
+            <ul>
+                <li>Il primo goal segnato da Davide nella partita di allenamento 🏆</li>
+                <li>Birillo che scodinzola vittorioso dopo ogni allenamento 🐾</li>
+                <li>Le “lotte amichevoli” del Mister con la moglie 🤼‍♂️</li>
+                <li>Ogni vittoria di Brawl Stars di Davide celebrata con applausi di famiglia 🎮</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Citazioni del Mister</h2>
+            <ul>
+                <li>"Forza squadra, insieme si vince! 💪"</li>
+                <li>"Non molliamo mai, anche quando sembra difficile!"</li>
+                <li>"Ogni giorno è un allenamento per la vita!"</li>
+                <li>"Birillo è il vero capitano della squadra 🐶"</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>&copy; 2026 – Tutti i diritti riservati al Mister Andrea Giorgi e Birillo 🐶</p>
+    </footer>
+
+    <script>
+        function playMatch() {
+            const points = Math.floor(Math.random() * 6);
+            const messages = [
+                "Forza squadra, insieme si vince! 💪",
+                "Dai ragazzi, concentrazione!",
+                "Non molliamo adesso!"
+            ];
+            const msg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById("message").innerText = 
+                `La squadra ha segnato ${points} punti! ⚽\n${msg}`;
+            // Colore sfondo casuale per enfatizzare
+            document.body.style.background = `linear-gradient(135deg, rgb(${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)}), rgb(${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)},${Math.floor(Math.random()*256)}))`;
+        }
+
+        function cheerBirillo() {
+            document.getElementById("message").innerText = "Birillo 🐶 scodinzola e incoraggia tutti!";
+        }
+    </script>
+
+</body>
+</html>
